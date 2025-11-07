@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3: Luhn Algorithm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .description {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .input-section {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        input[type="text"] {
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 300px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Homepage</a>
+        
+        <h1>Exercise 3: Luhn Algorithm</h1>
+        
+        <div class="description">
+            <p><strong>Problem:</strong> Validate credit card numbers using the Luhn algorithm (modulo 10 check digit).</p>
+            <p><strong>Algorithm steps:</strong></p>
+            <ol>
+                <li>Starting from the rightmost digit (excluding the check digit), double every second digit</li>
+                <li>If doubling results in a number greater than 9, subtract 9</li>
+                <li>Sum all the digits</li>
+                <li>The card is valid if the total modulo 10 equals 0</li>
+            </ol>
+        </div>
+
+        <div class="input-section">
+            <label for="cardInput"><strong>Enter credit card number:</strong></label>
+            <input type="text" id="cardInput" value="4556483529563734" placeholder="Enter card number">
+            <button onclick="validateCustomCard()">Validate</button>
+        </div>
+
+        <div class="note">
+            <strong>Open the browser console (F12) to see the detailed validation process!</strong>
+        </div>
+
+        <h2>Solution:</h2>
+        <p>Using String to Array transformation with <code>split()</code>, <code>reverse()</code>, and <code>forEach()</code> methods.</p>
+    </div>
+
+    <script>
+        console.log("=== Exercise 3: Luhn Algorithm ===\n");
+
+        /**
+         * Validates a credit card number using Luhn algorithm
+         * @param {string|number} cardNumber - The credit card number to validate
+         * @returns {boolean} - True if valid, false otherwise
+         */
+        function luhnValidation(cardNumber) {
+            // Convert to string if it's a number
+            let cardNumberString = (typeof cardNumber === 'number') ? cardNumber.toString() : cardNumber;
+            
+            // Remove any spaces or dashes
+            cardNumberString = cardNumberString.replace(/[\s-]/g, '');
+            
+            console.log(`\n--- Validating card: ${cardNumberString} ---`);
+            console.log(`Type: ${typeof cardNumberString}`);
+            
+            // Extract the check digit (last digit)
+            let checkDigit = parseInt(cardNumberString.charAt(cardNumberString.length - 1), 10);
+            console.log(`Check digit: ${checkDigit}`);
+            
+            // Extract the card number without the check digit
+            let cardWithoutCheck = cardNumberString.substring(0, cardNumberString.length - 1);
+            console.log(`Card number (without check): ${cardWithoutCheck}`);
+            
+            // Convert string to array, reverse it (to start from right), then process
+            let digitsArray = cardWithoutCheck.split('').reverse();
+            console.log(`Digits (reversed): [${digitsArray.join(', ')}]`);
+            
+            let sum = 0;
+            
+            // Process each digit using forEach()
+            digitsArray.forEach(function(digit, index) {
+                let digitValue = parseInt(digit, 10);
+                
+                // Double every second digit (index 1, 3, 5, etc. since we reversed)
+                if (index % 2 === 1) {
+                    digitValue = digitValue * 2;
+                    
+                    // If result > 9, subtract 9 (equivalent to summing digits)
+                    digitValue = (digitValue > 9) ? digitValue - 9 : digitValue;
+                }
+                
+                sum += digitValue;
+            });
+            
+            // Add the check digit to the sum
+            sum += checkDigit;
+            
+            console.log(`Total sum: ${sum}`);
+            console.log(`Sum modulo 10: ${sum % 10}`);
+            
+            // Valid if sum modulo 10 equals 0
+            let isValid = (sum % 10 === 0);
+            
+            let statusMessage = isValid ? "✓ VALIDATED" : "✗ NOT VALIDATED";
+            console.log(`Status: ${statusMessage}`);
+            
+            return isValid;
+        }
+
+        /**
+         * Alternative implementation using ternary operator for cleaner code
+         */
+        function luhnValidationAlternative(cardNumber) {
+            let cardStr = cardNumber.toString().replace(/[\s-]/g, '');
+            let checkDigit = parseInt(cardStr.charAt(cardStr.length - 1), 10);
+            let digits = cardStr.substring(0, cardStr.length - 1).split('').reverse();
+            
+            let sum = digits.reduce(function(acc, digit, index) {
+                let val = parseInt(digit, 10);
+                val = (index % 2 === 1) ? (val * 2 > 9 ? val * 2 - 9 : val * 2) : val;
+                return acc + val;
+            }, checkDigit);
+            
+            return sum % 10 === 0;
+        }
+
+        // Function called by button click
+        function validateCustomCard() {
+            let cardNumber = document.getElementById('cardInput').value;
+            if (cardNumber) {
+                luhnValidation(cardNumber);
+            } else {
+                console.log("Please enter a card number.");
+            }
+        }
+
+        // Test with provided credit card numbers
+        console.log("\n========================================");
+        console.log("TESTING PROVIDED CREDIT CARD NUMBERS");
+        console.log("========================================");
+
+        // Visa cards
+        console.log("\n=== VISA CARDS ===");
+        let visaCards = [
+            '4556483529563734',
+            '4716589440775905',
+            '4485747130099965',
+            '4485287305655689',
+            '4556637036454105'
+        ];
+
+        visaCards.forEach(function(card) {
+            luhnValidation(card);
+        });
+
+        // Mastercard cards
+        console.log("\n\n=== MASTERCARD CARDS ===");
+        let mastercardCards = [
+            '5355201015310653',
+            '5118042393495700',
+            '5164667492924672',
+            '5489502250298050',
+            '5597840998694365'
+        ];
+
+        mastercardCards.forEach(function(card) {
+            luhnValidation(card);
+        });
+
+        // American Express cards
+        console.log("\n\n=== AMERICAN EXPRESS CARDS ===");
+        let amexCards = [
+            '375412915808533',
+            '374230327989555',
+            '345853063509893',
+            '373985296422836',
+            '379540387033242'
+        ];
+
+        amexCards.forEach(function(card) {
+            luhnValidation(card);
+        });
+
+        // Test with invalid card numbers
+        console.log("\n\n=== TESTING INVALID CARDS ===");
+        luhnValidation('1234567890123456'); // Invalid
+        luhnValidation('4556483529563735'); // Invalid (last digit changed)
+
+        console.log("\n=== End of Exercise 3 ===");
+    </script>
+</body>
+</html>

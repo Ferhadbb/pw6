@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 1: Equality</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .description {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Homepage</a>
+        
+        <h1>Exercise 1: Equality</h1>
+        
+        <div class="description">
+            <p><strong>Problem:</strong> Find all combinations of three numbers A, B, and C (between 1 and 9) such that:</p>
+            <p><code>A*100 + B*10 + C = A³ + B³ + C³</code></p>
+            <p>Where ABC represents a three-digit number (111 to 999).</p>
+        </div>
+
+        <div class="note">
+            <strong>Open the browser console (F12) to see the results!</strong>
+        </div>
+
+        <h2>Solution:</h2>
+        <p>Using nested <code>for</code> loops to test all possible combinations.</p>
+    </div>
+
+    <script>
+        console.log("=== Exercise 1: Equality ===\n");
+        console.log("Finding combinations where A*100 + B*10 + C = A³ + B³ + C³\n");
+
+        // Counter for solutions found
+        let solutionsFound = 0;
+
+        // Iterate through all possible values of A, B, and C (1 to 9)
+        for (let A = 1; A <= 9; A++) {
+            for (let B = 1; B <= 9; B++) {
+                for (let C = 1; C <= 9; C++) {
+                    // Calculate the number ABC
+                    let numberABC = A * 100 + B * 10 + C * 1;
+                    
+                    // Calculate the sum of cubes using Math.pow()
+                    let sumOfCubes = Math.pow(A, 3) + Math.pow(B, 3) + Math.pow(C, 3);
+                    
+                    // Alternative calculation using direct multiplication:
+                    // let sumOfCubes = A*A*A + B*B*B + C*C*C;
+                    
+                    // Check if they are equal
+                    if (numberABC === sumOfCubes) {
+                        solutionsFound++;
+                        console.log(`Solution ${solutionsFound}: A=${A}, B=${B}, C=${C}`);
+                        console.log(`  Number: ${numberABC}`);
+                        console.log(`  Sum of cubes: ${A}³ + ${B}³ + ${C}³ = ${sumOfCubes}`);
+                        console.log(`  ✓ Equality verified!\n`);
+                    }
+                }
+            }
+        }
+
+        if (solutionsFound === 0) {
+            console.log("No solutions found.");
+        } else {
+            console.log(`\nTotal solutions found: ${solutionsFound}`);
+        }
+
+        console.log("\n=== End of Exercise 1 ===");
+    </script>
+</body>
+</html>
